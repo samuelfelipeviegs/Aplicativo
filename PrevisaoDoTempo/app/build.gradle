@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Adiciona a configuração para forçar a versão do Kotlin em todo o projeto
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.20'
+    }
+}
+
+android {
+    namespace 'com.example.previsaodotempo'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.previsaodotempo"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Chave da API gratuita funcional (WeatherAPI.com)
+        buildConfigField "String", "WEATHER_API_KEY", '"a88bc561a2d44f099b010840250511"'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    packagingOptions {
+        // Adicionado para resolver conflitos de dependência do osmdroid e zxing
+        exclude 'META-INF/DEPENDENCIES'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    // Dependências da Arquitetura e UI - ESTAVAM FALTANDO
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1' // Usando a versão KTX que é a padrão
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.1' // Usando a versão KTX que é a padrão
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+
+    // Dependências de Rede e Mapa
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'org.osmdroid:osmdroid-android:6.1.17'
+
+    // Scanner de QR Code
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}
